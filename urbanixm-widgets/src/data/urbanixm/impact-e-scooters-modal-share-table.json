@@ -1,0 +1,112 @@
+{
+  "type": "percentage-groups",
+  "id": "modal_share",
+  "summary": "The proportion of e-scooter trips that would have otherwise been carried out by another transport mode.",
+  "series": [
+    {"label": "wb","title": "Walking or biking", "color": "#ffcfd2"},
+    {"label": "pt", "title": "Public transport", "color": "#f1c0e8"},
+    {"label": "ct", "title": "Cars or taxis", "color": "#cfbaf0"},
+    {"label": "uk", "title": "Unknown", "color": "#a3a3a3"}
+  ],
+  "groups": [
+  	{
+      "label": "portland",
+      "title": "Portland",
+      "values": {"wb": 42, "pt": 0, "ct": 34, "uk": 24},
+      "sources": [
+        {
+          "url": "https://www.portlandoregon.gov/transportation/78431",
+          "year": "2019",
+          "site": {
+            "title": "The City of Portland Oregon"
+          }
+        },
+        {
+          "url": "https://futurist.law.umich.edu/the-environmental-impacts-of-e-scooters/",
+          "year": "2021",
+          "site": {
+            "title": "University of Michigan Law School"
+          }
+        }
+      ]
+    },
+    {
+      "label": "chicago",
+      "title": "Chicago",
+      "values": {"wb": 30, "pt": 15, "ct": 43, "uk": 12},
+      "sources": [
+        {
+          "url": "https://futurist.law.umich.edu/the-environmental-impacts-of-e-scooters/",
+          "year": "2021",
+          "site": {
+          	"title": "University of Michigan Law School"
+          }
+        }
+      ]
+    },
+    {
+      "label": "christchurch",
+      "title": "Christchurch",
+      "values": {"wb": 58, "pt": 5, "ct": 23, "uk": 13},
+      "sources": [
+        {
+          "url": "https://www.tandfonline.com/doi/full/10.1080/01441647.2021.2015639",
+          "year": "2021",
+          "site": {
+            "title": "Taylor & Francis Online"
+          }
+        }
+      ]
+    },
+    {
+      "label": "bristol_bath",
+      "title": "Bristol & Bath",
+      "values": [44, 0, 31, 25],
+      "values": {"wb": 44, "pt": 0, "ct": 31, "uk": 25},
+      "sources": [
+        {
+          "url": "https://ebiketips.road.cc/content/news/e-scooters-replacing-large-numbers-of-car-and-pedestrian-journeys-according-to-trial",
+          "year": "2021",
+          "site": {
+            "title": "road.cc"
+          }
+        }
+      ]
+    },
+    {
+      "label": "paris",
+      "title": "Paris",
+      "values": {"wb": 49, "pt": 36, "ct": 13, "uk": 2},
+      "sources": [
+        {
+          "url": "https://www.tandfonline.com/doi/full/10.1080/01441647.2021.2015639",
+          "year": "2021",
+          "site": {
+            "title": "Taylor & Francis Online"
+          }
+        }
+      ]
+    },
+    {
+      "label": "oslo",
+      "title": "Oslo",
+      "values": {"wb": 66, "pt": 23, "ct": 8, "uk": 3},
+      "sources": [
+        {
+          "url": "https://www.toi.no/markets-and-governance/e-scooters-popular-among-norwegians-article36226-1682.html",
+          "year": "2020",          
+          "site": {
+            "title": "Transportøkonomisk institutt"
+          }
+        },
+        {
+          "url": "https://www.tandfonline.com/doi/full/10.1080/01441647.2021.2015639",
+          "year": "2021",
+          "site": {
+            "title": "Taylor & Francis Online"
+          }
+        }
+      ]
+    }
+  ]
+}

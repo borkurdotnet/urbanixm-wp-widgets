@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap / jQuery-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" 
+      rel="stylesheet" 
+      integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" 
+      crossorigin="anonymous">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" 
+      integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" 
+      crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <meta name="theme-color" content="#000000" />
+    <meta
+      name="description"
+      content="Sample urbanixm widgets."
+    />
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    <title>Urbanixm Widgets</title>
+  </head>
+  <body>
+
+    <div class="container-lg">
+      <div class="row">
+        <div class="col-lg-12">
+          <p>
+            Below are some examples of data visualizations included in Urban Data Stories.
+            We refer to individual blog posts for commentary.
+          </p>
+
+          <h1>Urbanixm quote map</h1>
+          <div class="urbanixm-widget"
+               data-widget-type="urbanixm-map"
+               data-quote-map-label="341446fc82f1bcec"
+               data-demo="true">
+          </div>
+
+          <h1>Urbanixm percentage table</h1>
+          <div class="urbanixm-widget"
+               data-widget-type="urbanixm-chart"
+               data-chart-type="percentage-bars"
+               data-payload-label="impact-e-scooters-modal-share-table"
+               data-demo="true">
+          </div>
+
+          <noscript>You need to enable JavaScript to run this app.</noscript>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>
