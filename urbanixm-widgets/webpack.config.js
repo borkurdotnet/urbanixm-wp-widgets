@@ -10,9 +10,9 @@ module.exports = (env, argv) => {
     entry: './src/index.js',
     output: {
       path: path.resolve(__dirname, 'build'),
-      filename: isProduction ? 'static/js/[name].[contenthash:8].js' : 'static/js/bundle.js',
-      chunkFilename: isProduction ? 'static/js/[name].[contenthash:8].chunk.js' : 'static/js/[name].chunk.js',
-      publicPath: '/',
+      filename: 'static/js/[name].js',
+      chunkFilename: 'static/js/[name].chunk.js',
+      publicPath: 'auto',
       clean: true,
     },
     devtool: isProduction ? 'source-map' : 'eval-source-map',
@@ -74,8 +74,8 @@ module.exports = (env, argv) => {
     }),
     ...(isProduction ? [
       new MiniCssExtractPlugin({
-        filename: 'static/css/[name].[contenthash:8].css',
-        chunkFilename: 'static/css/[name].[contenthash:8].chunk.css',
+        filename: 'static/css/[name].css',
+        chunkFilename: 'static/css/[name].chunk.css',
       })
     ] : []),
     ...(process.env.ANALYZE === 'true' ? [new BundleAnalyzerPlugin()] : []),

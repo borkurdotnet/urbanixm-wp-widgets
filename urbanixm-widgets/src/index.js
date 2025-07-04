@@ -1,3 +1,29 @@
+// Set the public path dynamically based on WordPress plugin data or script location
+// This is crucial for WordPress plugins where chunks need to load from the plugin directory
+if (typeof window !== 'undefined' && window.document) {
+  // First try to use WordPress localized data
+  if (window.urbanixmPluginData && window.urbanixmPluginData.pluginUrl) {
+    __webpack_public_path__ = window.urbanixmPluginData.pluginUrl;
+  } else {
+    // Fallback: extract path from script tag
+    const scripts = window.document.getElementsByTagName('script');
+    let pluginPath = '';
+    
+    // Find the script tag that contains our main.js file
+    for (let script of scripts) {
+      if (script.src && script.src.includes('urbanixm-widgets') && script.src.includes('main.js')) {
+        // Extract the base path up to /build/
+        pluginPath = script.src.replace(/\/static\/js\/main\.js.*$/, '/');
+        break;
+      }
+    }
+    
+    if (pluginPath) {
+      __webpack_public_path__ = pluginPath;
+    }
+  }
+}
+
 import React, { Suspense } from 'react';
 import ReactDOM from 'react-dom/client';
 import reportWebVitals from './reportWebVitals';

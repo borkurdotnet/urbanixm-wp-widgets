@@ -12,16 +12,38 @@
 // First register resources with init
 function urbanixm_widgets_init() {
     $path = "/urbanixm-widgets/build/static";
-    wp_register_script("urbanixm_widgets_js", plugins_url($path."/js/main.js", __FILE__), array(), null, true);
-    wp_register_style("urbanixm_widgets_css", plugins_url($path."/css/main.css", __FILE__), array(), null, false);
+    
+    // Register vendor scripts first (dependencies)
+    wp_register_script("urbanixm_widgets_vendors_js", plugins_url($path."/js/vendors.js", __FILE__), array(), null, true);
+    
+    // Register main script with vendor dependency
+    wp_register_script("urbanixm_widgets_js", plugins_url($path."/js/main.js", __FILE__), array("urbanixm_widgets_vendors_js"), null, true);
+    
+    // Register CSS chunks - the build splits CSS into chunks
+    $css_files = glob(plugin_dir_path(__FILE__) . 'urbanixm-widgets/build/static/css/*.chunk.css');
+    foreach ($css_files as $index => $css_file) {
+        $css_filename = basename($css_file);
+        wp_register_style("urbanixm_widgets_css_" . $index, plugins_url($path."/css/".$css_filename, __FILE__), array(), null, false);
+    }
 }
 
 add_action( 'init', 'urbanixm_widgets_init' );
 
 // React app shortcode for Urbanixm Widgets
 function urbanixm_widget($atts = array(), $content = null, $tag = '') {
-    wp_enqueue_script("urbanixm_widgets_js", '1.0', true);
-    wp_enqueue_style("urbanixm_widgets_css");
+    wp_enqueue_script("urbanixm_widgets_vendors_js");
+    wp_enqueue_script("urbanixm_widgets_js");
+    
+    // Pass the plugin URL to JavaScript so it knows where to load chunks from
+    wp_localize_script("urbanixm_widgets_js", "urbanixmPluginData", array(
+        "pluginUrl" => plugins_url("/urbanixm-widgets/build/", __FILE__)
+    ));
+    
+    // Enqueue all CSS chunks
+    $css_files = glob(plugin_dir_path(__FILE__) . 'urbanixm-widgets/build/static/css/*.chunk.css');
+    foreach ($css_files as $index => $css_file) {
+        wp_enqueue_style("urbanixm_widgets_css_" . $index);
+    }
 
     $data_atts=array();
     foreach ($atts as $key => $value ) {
@@ -31,4 +53,4 @@ function urbanixm_widget($atts = array(), $content = null, $tag = '') {
     return '<div class="urbanixm-widget" '.implode(' ', $data_atts).'></div>';
 }
 
-add_shortcode('uds_data_widget', 'uds_data_widget');
+add_shortcode('urbanixm_widget', 'urbanixm_widget');

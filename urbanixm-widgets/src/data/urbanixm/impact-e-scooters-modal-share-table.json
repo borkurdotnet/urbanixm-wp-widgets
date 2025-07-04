@@ -12,7 +12,7 @@
   	{
       "label": "portland",
       "title": "Portland",
-      "values": {"wb": 42, "pt": 0, "ct": 34, "uk": 24},
+      "values": {"wb": 42, "pt": 10, "ct": 34, "uk": 14},
       "sources": [
         {
           "url": "https://www.portlandoregon.gov/transportation/78431",
@@ -27,7 +27,15 @@
           "site": {
             "title": "University of Michigan Law School"
           }
+        },
+        {
+          "url": "https://www.tandfonline.com/doi/full/10.1080/01441647.2021.2015639",
+          "year": "2021",
+          "site": {
+            "title": "Taylor & Francis Online"
+          }
         }
+
       ]
     },
     {
@@ -54,21 +62,6 @@
           "year": "2021",
           "site": {
             "title": "Taylor & Francis Online"
-          }
-        }
-      ]
-    },
-    {
-      "label": "bristol_bath",
-      "title": "Bristol & Bath",
-      "values": [44, 0, 31, 25],
-      "values": {"wb": 44, "pt": 0, "ct": 31, "uk": 25},
-      "sources": [
-        {
-          "url": "https://ebiketips.road.cc/content/news/e-scooters-replacing-large-numbers-of-car-and-pedestrian-journeys-according-to-trial",
-          "year": "2021",
-          "site": {
-            "title": "road.cc"
           }
         }
       ]
