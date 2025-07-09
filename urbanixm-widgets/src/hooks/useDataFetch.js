@@ -70,12 +70,11 @@ export const useUrbanixmData = (dataLabel, isDemo) => {
 
 /**
  * Custom hook for fetching coast data
- * @param {boolean} isDemo - Whether to use demo mode
+ * Always returns local coast data from source code
  * @returns {Object} { data, loading, error, refetch }
  */
-export const useCoastData = (isDemo) => {
-  const url = 'https://www.urbanixm.com/widget-data/urbanixm/coast.json';
-  const fallbackData = isDemo ? require('../data/urbanixm/coast.json') : null;
+export const useCoastData = () => {
+  const fallbackData = require('../data/static/coast.json');
 
-  return useDataFetch(url, fallbackData, isDemo, [isDemo]);
+  return useDataFetch(null, fallbackData, true, []);
 };

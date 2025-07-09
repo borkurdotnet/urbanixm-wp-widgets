@@ -11,7 +11,7 @@ function UrbanixmMap(props) {
   const mapRef = useRef();
   
   // Use custom hooks for data fetching
-  const { data: coast, loading: coastLoading, error: coastError } = useCoastData(props.is_demo);
+  const { data: coast, loading: coastLoading, error: coastError } = useCoastData();
   const { data: quoteData, loading: quoteLoading, error: quoteError } = useUrbanixmData(
     props.quote_map_label, 
     props.is_demo

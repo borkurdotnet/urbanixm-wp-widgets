@@ -160,14 +160,14 @@ describe('UrbanixmMap', () => {
   it('should call hooks with correct parameters', () => {
     render(<UrbanixmMap {...defaultProps} />);
 
-    expect(hooks.useCoastData).toHaveBeenCalledWith(false);
+    expect(hooks.useCoastData).toHaveBeenCalledWith();
     expect(hooks.useUrbanixmData).toHaveBeenCalledWith('test-label', false);
   });
 
   it('should call hooks with demo mode when is_demo is true', () => {
     render(<UrbanixmMap {...defaultProps} is_demo={true} />);
 
-    expect(hooks.useCoastData).toHaveBeenCalledWith(true);
+    expect(hooks.useCoastData).toHaveBeenCalledWith();
     expect(hooks.useUrbanixmData).toHaveBeenCalledWith('test-label', true);
   });
 
