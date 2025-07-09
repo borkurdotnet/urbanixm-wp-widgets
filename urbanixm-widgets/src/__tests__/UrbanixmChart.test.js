@@ -111,13 +111,13 @@ describe('UrbanixmChart', () => {
   it('should call useUrbanixmData hook with correct parameters', () => {
     render(<UrbanixmChart {...defaultProps} />);
 
-    expect(hooks.useUrbanixmData).toHaveBeenCalledWith('test-chart-label', false);
+    expect(hooks.useUrbanixmData).toHaveBeenCalledWith('test-chart-label', false, undefined, undefined);
   });
 
   it('should call useUrbanixmData hook with demo mode when is_demo is true', () => {
     render(<UrbanixmChart {...defaultProps} is_demo={true} />);
 
-    expect(hooks.useUrbanixmData).toHaveBeenCalledWith('test-chart-label', true);
+    expect(hooks.useUrbanixmData).toHaveBeenCalledWith('test-chart-label', true, undefined, undefined);
   });
 
   it('should show lazy loading handled by React Suspense', async () => {
@@ -147,7 +147,7 @@ describe('UrbanixmChart', () => {
 
     render(<UrbanixmChart {...customProps} />);
 
-    expect(hooks.useUrbanixmData).toHaveBeenCalledWith('custom-chart-label', false);
+    expect(hooks.useUrbanixmData).toHaveBeenCalledWith('custom-chart-label', false, undefined, undefined);
 
     await waitFor(() => {
       expect(screen.getByTestId('chart-component')).toBeInTheDocument();
@@ -210,5 +210,22 @@ describe('UrbanixmChart', () => {
     await waitFor(() => {
       expect(screen.getByTestId('chart-component')).toBeInTheDocument();
     });
+  });
+
+  it('should call useUrbanixmData hook with custom URL parameters', () => {
+    const propsWithUrl = {
+      ...defaultProps,
+      url_prefix: 'https://django-api.com/widget-data/urbanixm',
+      url_suffix: ''
+    };
+    
+    render(<UrbanixmChart {...propsWithUrl} />);
+
+    expect(hooks.useUrbanixmData).toHaveBeenCalledWith(
+      'test-chart-label', 
+      false, 
+      'https://django-api.com/widget-data/urbanixm', 
+      ''
+    );
   });
 });

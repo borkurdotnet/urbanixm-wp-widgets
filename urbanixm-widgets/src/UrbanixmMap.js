@@ -14,7 +14,9 @@ function UrbanixmMap(props) {
   const { data: coast, loading: coastLoading, error: coastError } = useCoastData();
   const { data: quoteData, loading: quoteLoading, error: quoteError } = useUrbanixmData(
     props.quote_map_label, 
-    props.is_demo
+    props.is_demo,
+    props.url_prefix,
+    props.url_suffix
   );
 
   const zoomLevel = props.zoom_level ? Number(props.zoom_level) : 1;
@@ -113,6 +115,8 @@ UrbanixmMap.propTypes = {
   quote_map_label: PropTypes.string.isRequired,
   zoom_level: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
   is_demo: PropTypes.string,
+  url_prefix: PropTypes.string,
+  url_suffix: PropTypes.string,
 };
 
 export default UrbanixmMap;

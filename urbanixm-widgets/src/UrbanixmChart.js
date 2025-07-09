@@ -12,7 +12,9 @@ function UrbanixmChart(props) {
   // Use custom hook for data fetching
   const { data: chartPayload, loading, error } = useUrbanixmData(
     props.data_payload_label,
-    props.is_demo
+    props.is_demo,
+    props.url_prefix,
+    props.url_suffix
   );
 
   // Handle loading state
@@ -128,6 +130,8 @@ UrbanixmChart.propTypes = {
   data_payload_label: PropTypes.string.isRequired,
   chart_type: PropTypes.string.isRequired,
   is_demo: PropTypes.string,
+  url_prefix: PropTypes.string,
+  url_suffix: PropTypes.string,
 };
 
 ChartSources.propTypes = {

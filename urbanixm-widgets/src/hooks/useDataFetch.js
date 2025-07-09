@@ -16,6 +16,11 @@ export const useDataFetch = (url, fallbackData, isDemo, dependencies = []) => {
 
   const fetchData = useCallback(async () => {
     if (!url) {
+      // For cases like useCoastData where url is null, we should use fallbackData immediately
+      // But only if fallbackData is provided
+      if (fallbackData !== null && fallbackData !== undefined) {
+        setData(fallbackData);
+      }
       setLoading(false);
       return;
     }
@@ -57,15 +62,22 @@ export const useDataFetch = (url, fallbackData, isDemo, dependencies = []) => {
  * Custom hook specifically for fetching Urbanixm widget data
  * @param {string} dataLabel - The data label for the API endpoint
  * @param {boolean} isDemo - Whether to use demo mode
+ * @param {string} urlPrefix - The base URL prefix (default: 'https://www.urbanixm.com/widget-data/urbanixm')
+ * @param {string} urlSuffix - The file extension suffix (default: '.json')
  * @returns {Object} { data, loading, error, refetch }
  */
-export const useUrbanixmData = (dataLabel, isDemo) => {
-  const url = `https://www.urbanixm.com/widget-data/urbanixm/${dataLabel}.json`;
+export const useUrbanixmData = (
+  dataLabel, 
+  isDemo, 
+  urlPrefix = 'https://www.urbanixm.com/widget-data/urbanixm',
+  urlSuffix = '.json'
+) => {
+  const url = `${urlPrefix}/${dataLabel}${urlSuffix}`;
   const fallbackData = isDemo
     ? require(`../data/urbanixm/${dataLabel}.json`)
     : null;
 
-  return useDataFetch(url, fallbackData, isDemo, [dataLabel, isDemo]);
+  return useDataFetch(url, fallbackData, isDemo, [dataLabel, isDemo, urlPrefix, urlSuffix]);
 };
 
 /**

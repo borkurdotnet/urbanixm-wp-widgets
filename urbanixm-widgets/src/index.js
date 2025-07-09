@@ -48,6 +48,8 @@ DataWidgets.forEach((Div) => {
   const widget_type = Div.getAttribute('data-widget-type');
   const zoom_level = Div.getAttribute('data-zoom-level');
   const is_demo = Div.getAttribute('data-demo');
+  const url_prefix = Div.getAttribute('data-url-prefix');
+  const url_suffix = Div.getAttribute('data-url-suffix');
 
   if (widget_type === 'urbanixm-map') {
     const quote_map_label = Div.getAttribute('data-quote-map-label');
@@ -60,6 +62,8 @@ DataWidgets.forEach((Div) => {
               quote_map_label={quote_map_label}
               zoom_level={zoom_level}
               is_demo={is_demo}
+              url_prefix={url_prefix}
+              url_suffix={url_suffix}
             />
           </Suspense>
         </WidgetErrorBoundary>
@@ -77,6 +81,8 @@ DataWidgets.forEach((Div) => {
               data_payload_label={data_payload_label}
               chart_type={chart_type}
               is_demo={is_demo}
+              url_prefix={url_prefix}
+              url_suffix={url_suffix}
             />
           </Suspense>
         </WidgetErrorBoundary>

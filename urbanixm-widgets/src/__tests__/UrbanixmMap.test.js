@@ -161,14 +161,14 @@ describe('UrbanixmMap', () => {
     render(<UrbanixmMap {...defaultProps} />);
 
     expect(hooks.useCoastData).toHaveBeenCalledWith();
-    expect(hooks.useUrbanixmData).toHaveBeenCalledWith('test-label', false);
+    expect(hooks.useUrbanixmData).toHaveBeenCalledWith('test-label', false, undefined, undefined);
   });
 
   it('should call hooks with demo mode when is_demo is true', () => {
     render(<UrbanixmMap {...defaultProps} is_demo={true} />);
 
     expect(hooks.useCoastData).toHaveBeenCalledWith();
-    expect(hooks.useUrbanixmData).toHaveBeenCalledWith('test-label', true);
+    expect(hooks.useUrbanixmData).toHaveBeenCalledWith('test-label', true, undefined, undefined);
   });
 
   it('should show lazy loading handled by React Suspense', async () => {
@@ -188,5 +188,22 @@ describe('UrbanixmMap', () => {
     
     // Verify error boundary component is present in the structure
     expect(container.querySelector('div')).toBeInTheDocument();
+  });
+
+  it('should call useUrbanixmData hook with custom URL parameters', () => {
+    const propsWithUrl = {
+      ...defaultProps,
+      url_prefix: 'https://custom-api.com/data',
+      url_suffix: ''
+    };
+    
+    render(<UrbanixmMap {...propsWithUrl} />);
+
+    expect(hooks.useUrbanixmData).toHaveBeenCalledWith(
+      'test-label', 
+      false, 
+      'https://custom-api.com/data', 
+      ''
+    );
   });
 });
