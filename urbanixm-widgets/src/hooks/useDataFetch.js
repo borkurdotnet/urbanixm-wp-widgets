@@ -72,6 +72,10 @@ export const useUrbanixmData = (
   urlPrefix = 'https://www.urbanixm.com/widget-data/urbanixm',
   urlSuffix = '.json'
 ) => {
+  // Handle null values by setting defaults
+  urlPrefix = urlPrefix ?? 'https://www.urbanixm.com/widget-data/urbanixm';
+  urlSuffix = urlSuffix ?? '.json';
+  
   const url = `${urlPrefix}/${dataLabel}${urlSuffix}`;
   const fallbackData = isDemo
     ? require(`../data/urbanixm/${dataLabel}.json`)
