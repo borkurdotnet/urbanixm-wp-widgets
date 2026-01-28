@@ -1,10 +1,7 @@
 import {
   MapContainer,
-  CircleMarker,
-  Popup,
-  Tooltip,
-  Polygon,
   GeoJSON,
+  TileLayer,
   useMap,
 } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -66,7 +63,23 @@ function AccessHexagonMap(props) {
 
     const onEachFeature = (feature, layer) => {
         if (feature.properties) {
-            const { cell_id, service_level_score, ...services } = feature.properties;
+            const { cell_id, name, landuse, service_level_score, ...services } = feature.properties;
+            
+            // Store original style for restoration
+            const originalStyle = getHexagonStyle(feature);
+            
+            // Add hover effects
+            layer.on({
+                mouseover: (e) => {
+                    e.target.setStyle({
+                        fillOpacity: 0,
+                        opacity: 0
+                    });
+                },
+                mouseout: (e) => {
+                    e.target.setStyle(originalStyle);
+                }
+            });
             
             // Create popup content with green ticks and red x's
             const servicesList = Object.entries(services)
@@ -79,7 +92,8 @@ function AccessHexagonMap(props) {
                 
             layer.bindPopup(`
                 <div>
-                    <h3>Cell: ${cell_id}</h3>
+                    <h3>${name}</h3>
+                    <p>Landuse: ${landuse}</p>
                     <p><strong>Service Level Score:</strong> ${(service_level_score * 100).toFixed(0)}%</p>
                     <p><strong>Services:</strong></p>
                     <ul style="margin: 5px 0; padding-left: 20px; list-style-type: none;">${servicesList}</ul>
@@ -102,6 +116,10 @@ function AccessHexagonMap(props) {
             aria-label="Interactive map showing service access levels with hexagonal grid"
             role="application"
             >
+            <TileLayer
+                attribution='&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>, &copy; <a href="https://carto.com/attributions">CARTO</a>'
+                url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png"
+            />
             <GeoJSON 
                 ref={hexRef} 
                 data={props.hexagonData} 
