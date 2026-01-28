@@ -32,6 +32,7 @@ import { WidgetErrorBoundary } from './components';
 // Lazy load the components
 const UrbanixmMap = React.lazy(() => import('./UrbanixmMap'));
 const UrbanixmChart = React.lazy(() => import('./UrbanixmChart'));
+const AccessHexagonMapContainer = React.lazy(() => import('./AccessHexagonMapContainer'));
 
 // Loading component
 const LoadingSpinner = () => (
@@ -88,6 +89,24 @@ DataWidgets.forEach((Div) => {
         </WidgetErrorBoundary>
       </React.StrictMode>
     );
+  } else if (widget_type === 'access-hexagon-map') {
+    const region_label = Div.getAttribute('data-region-label');
+
+    widget.render(
+      <React.StrictMode>
+        <WidgetErrorBoundary widgetType="map">
+          <Suspense fallback={<LoadingSpinner />}>
+            <AccessHexagonMapContainer
+              region_label={region_label}
+              is_demo={is_demo}
+              url_prefix={url_prefix}
+              url_suffix={url_suffix}
+            />
+          </Suspense>
+        </WidgetErrorBoundary>
+      </React.StrictMode>
+    );
+    
   }
 });
 

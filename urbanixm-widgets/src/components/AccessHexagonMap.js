@@ -1,0 +1,131 @@
+import {
+  MapContainer,
+  CircleMarker,
+  Popup,
+  Tooltip,
+  Polygon,
+  GeoJSON,
+  useMap,
+} from 'react-leaflet';
+import 'leaflet/dist/leaflet.css';
+import React, { useEffect, useRef } from 'react';
+import PropTypes from 'prop-types';
+import { useHexagonMapConfig } from '../hooks';
+import { ErrorBoundary } from '.';
+
+
+function AccessHexagonMap(props) {
+
+    const { zoomLevel, defaultCenter, bounds } = useHexagonMapConfig(props.zoomLevel, props.hexagonData);
+    const hexRef = useRef();
+
+    const service_categories = {
+        'primary_schools': 'Primary Schools',
+        'kindergartens': 'Kindergartens',
+        'primary_care': 'Primary Care',
+        'grocery_stores': 'Grocery Stores',
+        'pharmacies': 'Pharmacies',
+        'swimming_pools': 'Swimming Pools',
+        'culture_institutes': 'Culture Institutes'
+    }
+
+    console.log('Hexagon data:', props.hexagonData);
+    console.log('Map center:', defaultCenter, 'Zoom:', zoomLevel);
+
+    // Style function for hexagons based on service level
+    const getHexagonStyle = (feature) => {
+        const score = feature.properties?.service_level_score || 0;
+        
+        // Color based on service level score
+        let color, fillColor, fillOpacity;
+
+        fillColor = '#70267c'; // Dark green
+        color = '#70267c';
+        if (score > 0.9) {
+            fillOpacity = 1.0;
+        } else if (score >= 0.8) {
+            fillOpacity = 0.8;
+        } else if (score >= 0.6) {
+            fillOpacity = 0.6;
+        } else if (score >= 0.4) {
+            fillOpacity = 0.4;
+        } else if (score >= 0.2) {
+            fillOpacity = 0.2;
+        } else {
+            fillOpacity = 0.1;
+        }
+        
+        return {
+            fillColor,
+            color,
+            weight: 1,
+            fillOpacity,
+            opacity: 0.9
+        };
+    };
+
+    const onEachFeature = (feature, layer) => {
+        if (feature.properties) {
+            const { cell_id, service_level_score, ...services } = feature.properties;
+            
+            // Create popup content with green ticks and red x's
+            const servicesList = Object.entries(services)
+                .map(([service, available]) => {
+                    const serviceName = service_categories[service] || service;
+                    const icon = available ? '<span style="color: green; font-weight: bold;">✓</span>' : '<span style="color: red; font-weight: bold;">✗</span>';
+                    return `<li>${icon} ${serviceName}</li>`;
+                })
+                .join('');
+                
+            layer.bindPopup(`
+                <div>
+                    <h3>Cell: ${cell_id}</h3>
+                    <p><strong>Service Level Score:</strong> ${(service_level_score * 100).toFixed(0)}%</p>
+                    <p><strong>Services:</strong></p>
+                    <ul style="margin: 5px 0; padding-left: 20px; list-style-type: none;">${servicesList}</ul>
+                </div>
+            `);
+            
+            layer.bindTooltip(`Score: ${(service_level_score * 100).toFixed(0)}%`, {
+                permanent: false,
+                direction: 'center'
+            });
+        }
+    };
+
+    return (
+        <MapContainer
+            center={defaultCenter}
+            zoom={zoomLevel}
+            ref={props.mapRef}
+            tabIndex={0}
+            aria-label="Interactive map showing service access levels with hexagonal grid"
+            role="application"
+            >
+            <GeoJSON 
+                ref={hexRef} 
+                data={props.hexagonData} 
+                style={getHexagonStyle}
+                onEachFeature={onEachFeature}
+            />
+            <ErrorBoundary errorMessage="Error rendering map markers">
+            </ErrorBoundary>
+            <RecenterMap lat={defaultCenter[0]} lng={defaultCenter[1]} zoomLevel={zoomLevel} bounds={bounds} />
+        </MapContainer>
+    );
+} 
+
+function RecenterMap(props) {
+    const map = useMap();
+    useEffect(() => {
+        if (props.bounds) {
+            // Fit bounds if available, with some padding
+            map.fitBounds(props.bounds, { padding: [20, 20] });
+        } else {
+            map.setView([props.lat, props.lng], props.zoomLevel);
+        }
+    }, [map, props.lat, props.lng, props.zoomLevel, props.bounds]);
+    return null;
+}
+
+export default AccessHexagonMap;
