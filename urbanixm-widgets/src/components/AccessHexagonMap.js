@@ -16,14 +16,13 @@ function AccessHexagonMap(props) {
     const { zoomLevel, defaultCenter, bounds } = useHexagonMapConfig(props.zoomLevel, props.hexagonData);
     const hexRef = useRef();
 
-    const service_categories = {
-        'primary_schools': 'Primary Schools',
-        'kindergartens': 'Kindergartens',
-        'primary_care': 'Primary Care',
-        'grocery_stores': 'Grocery Stores',
-        'pharmacies': 'Pharmacies',
-        'swimming_pools': 'Swimming Pools',
-        'culture_institutes': 'Culture Institutes'
+    const service_categories = {};
+    for (const category of props.metaData['service_categories']) {
+        if (props.language === "is") {
+            service_categories[category['label']] = category['name_is'];
+        } else {
+            service_categories[category['label']] = category['name_en'];
+        }
     }
 
     console.log('Hexagon data:', props.hexagonData);
@@ -63,7 +62,7 @@ function AccessHexagonMap(props) {
 
     const onEachFeature = (feature, layer) => {
         if (feature.properties) {
-            const { cell_id, name, landuse, service_level_score, ...services } = feature.properties;
+            const { cell_id, name, landuse_en, landuse_is, service_level_score, ...services } = feature.properties;
             
             // Store original style for restoration
             const originalStyle = getHexagonStyle(feature);
@@ -90,17 +89,23 @@ function AccessHexagonMap(props) {
                 })
                 .join('');
                 
+            const landuseLabel = props.language === "is" ? "Landnotkun" : "Landuse";
+            const slsLabel = props.language === "is" ? "Þjónustustig" : "Service level score";
+            const sLabel = props.language == "is" ? "Þjónustur" : "Services";
+            const scoreLabel = props.language == "is" ? "Stig" : "Score";
+            const landuse = props.language == "is" ? landuse_is : landuse_en;
+
             layer.bindPopup(`
                 <div>
                     <h3>${name}</h3>
-                    <p>Landuse: ${landuse}</p>
-                    <p><strong>Service Level Score:</strong> ${(service_level_score * 100).toFixed(0)}%</p>
-                    <p><strong>Services:</strong></p>
+                    <p>${landuseLabel}: ${landuse}</p>
+                    <p><strong>${slsLabel}:</strong> ${(service_level_score * 100).toFixed(0)}%</p>
+                    <p><strong>${sLabel}:</strong></p>
                     <ul style="margin: 5px 0; padding-left: 20px; list-style-type: none;">${servicesList}</ul>
                 </div>
             `);
             
-            layer.bindTooltip(`Score: ${(service_level_score * 100).toFixed(0)}%`, {
+            layer.bindTooltip(`${scoreLabel}: ${(service_level_score * 100).toFixed(0)}%`, {
                 permanent: false,
                 direction: 'center'
             });

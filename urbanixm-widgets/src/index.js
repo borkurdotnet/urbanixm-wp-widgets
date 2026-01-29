@@ -91,6 +91,7 @@ DataWidgets.forEach((Div) => {
     );
   } else if (widget_type === 'access-hexagon-map') {
     const region_label = Div.getAttribute('data-region-label');
+    const language = Div.getAttribute('data-language');
 
     widget.render(
       <React.StrictMode>
@@ -98,6 +99,7 @@ DataWidgets.forEach((Div) => {
           <Suspense fallback={<LoadingSpinner />}>
             <AccessHexagonMapContainer
               region_label={region_label}
+              language={language}
               is_demo={is_demo}
               url_prefix={url_prefix}
               url_suffix={url_suffix}

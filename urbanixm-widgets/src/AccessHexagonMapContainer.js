@@ -6,6 +6,7 @@ function AccessHexagonMapContainer(props) {
     const mapRef = useRef();
 
     const data_label = "service_access_level_" + props.region_label;
+    const metadata_label = "service_access_level_" + props.region_label + "_metadata";
 
     const { data: hexagonData, loading: hexagonLoading, error: hexagonError } = useUrbanixmData(
         data_label, 
@@ -14,9 +15,16 @@ function AccessHexagonMapContainer(props) {
         props.url_suffix
     );
 
+    const { data: metaData, loading: metadataLoading, error: metadataError } = useUrbanixmData(
+        metadata_label, 
+        props.is_demo,
+        props.url_prefix,
+        props.url_suffix
+    );
+
     const zoomLevel = props.zoom_level ? Number(props.zoom_level) : 1;
-    const isLoading = hexagonLoading;
-    const hasError = hexagonError;
+    const isLoading = hexagonLoading | metadataLoading;
+    const hasError = hexagonError | metadataError;
 
     // Handle loading states
     if (isLoading) {
@@ -41,7 +49,7 @@ function AccessHexagonMapContainer(props) {
     }
 
     // Handle missing data
-    if (!hexagonData) {
+    if (!hexagonData | !metaData) {
         return (
         <section className="urbanixm-container" role="main" aria-label="Map Widget">
             <div className="urbanixm-error" role="alert" aria-live="polite">
@@ -52,13 +60,33 @@ function AccessHexagonMapContainer(props) {
     }
 
     try {
+        var mapHeader = "Map: Services accessible within 15 minute walk";
+        if (props.language === "is") {
+            mapHeader = "Kort: Þjónusta í 15 mínútna göngufæri";
+        }
+
+        const mapSourcesLabel = props.language === "is" ? "Uppruni gagna: " : "Data sources: ";
+        const mapSources = metaData['sources'].map((source, index) => {
+            const sourceCitation = props.language === "is" ? source["provider"]["is"] : source["provider"]["en"];
+            return (
+                <React.Fragment key={index}>
+                    <a href={source["url"]} target="_blank" rel="noopener noreferrer">
+                        {sourceCitation}
+                    </a>
+                    {index < metaData['sources'].length - 1 ? ' ' : ''}
+                </React.Fragment>
+            );
+        });
 
         return (
         <section className="urbanixm-container" role="main" aria-label="Interactive Map Widget">
             <header className="urbanixm-header">
             <h2 className="urbanixm-header-label" id="map-title">
-                Service Access Level: N/A
+                {mapHeader}
             </h2>
+            <p>
+                {metaData['region']['display_name']}
+            </p>
             </header>
 
             <Suspense
@@ -78,11 +106,18 @@ function AccessHexagonMapContainer(props) {
                         <AccessHexagonMap
                             mapRef={mapRef}
                             hexagonData={hexagonData}
+                            metaData={metaData}
                             zoomLevel={zoomLevel}
+                            language={props.language}
                         />
                     </div>
                 </ErrorBoundary>
             </Suspense>
+
+            <p>
+                {mapSourcesLabel}
+                {mapSources}
+            </p>
 
             <footer className="urbanixm-powered-by">
             Powered by{' '}
