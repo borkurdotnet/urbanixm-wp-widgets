@@ -19,6 +19,7 @@
 }
 
 .urbanixm-powered-by {
+  font-size: 12pt;
   text-align: right;
 }
 
@@ -273,15 +274,24 @@
 /* Improved heading hierarchy */
 .urbanixm-header h2 {
   margin: 0;
-  font-size: 1.2em;
+  font-size: 13pt;
   font-weight: 600;
 }
 
+.urbanixm-header p {
+  font-size: 11pt;
+}
+
+
 .urbanixm-sources h3 {
   margin: 0 0 10px 0;
-  font-size: 1em;
+  font-size: 13pt;
   font-weight: 600;
   color: #666;
+}
+
+.urbanixm-sources p {
+  font-size: 11pt;
 }
 
 .urbanixm-error-suggestions h4 {

@@ -3,6 +3,14 @@ import { render, screen, waitFor } from '@testing-library/react';
 import UrbanixmChart from '../UrbanixmChart';
 import * as hooks from '../hooks';
 
+// Mock components that use react-leaflet
+jest.mock('../components/AccessHexagonMap', () => {
+  return {
+    __esModule: true,
+    default: () => <div data-testid="access-hexagon-map">Mocked Map</div>
+  };
+});
+
 // Mock the lazy-loaded component
 jest.mock('../ChartComponents', () => {
   return {

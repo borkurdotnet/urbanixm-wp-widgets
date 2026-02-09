@@ -1,0 +1,80 @@
+{
+  "region": {
+    "osm_type": "way",
+    "osm_id": 22539492,
+    "name": "Akureyri",
+    "name_en": "Akureyri",
+    "name_is": "Akureyri",
+    "display_name": "Akureyri, Akureyrarb\u00e6r, Northeastern Region, Iceland",
+    "lat": 65.6826364,
+    "lon": -18.0912993,
+    "geometry": "{\"type\":\"Polygon\",\"coordinates\":[[[-18.1595222,65.6852642],[-18.1445877,65.675367],[-18.1316272,65.6708412],[-18.1187769,65.6635329],[-18.1088973,65.6604456],[-18.0843921,65.660964],[-18.0812015,65.6628592],[-18.0783239,65.6645684],[-18.0788936,65.6679187],[-18.0746357,65.6765336],[-18.0672542,65.6825429],[-18.0657951,65.6878793],[-18.0774681,65.6962529],[-18.1021015,65.7021869],[-18.1117145,65.7064953],[-18.1183836,65.7068305],[-18.1290579,65.7073642],[-18.1289641,65.7065321],[-18.1415822,65.7001899],[-18.148148,65.7018109],[-18.1569473,65.6945218],[-18.1595222,65.6852642]]]}"
+  },
+  "service_categories": [
+    {
+      "label": "primary_schools",
+      "name_is": "Grunnsk\u00f3lar",
+      "name_en": "Primary Schools",
+      "weight": 0.2
+    },
+    {
+      "label": "kindergartens",
+      "name_is": "Leiksk\u00f3lar",
+      "name_en": "Kindergartens",
+      "weight": 0.1
+    },
+    {
+      "label": "primary_care",
+      "name_is": "Heilsug\u00e6slust\u00f6\u00f0var",
+      "name_en": "Primary Care Centers",
+      "weight": 0.2
+    },
+    {
+      "label": "grocery_stores",
+      "name_is": "Dagv\u00f6ruverslanir",
+      "name_en": "Grocery Stores",
+      "weight": 0.2
+    },
+    {
+      "label": "pharmacies",
+      "name_is": "Lyfjaverslanir",
+      "name_en": "Pharmacies",
+      "weight": 0.1
+    },
+    {
+      "label": "swimming_pools",
+      "name_is": "Sundlaugar",
+      "name_en": "Swimming pools",
+      "weight": 0.1
+    },
+    {
+      "label": "culture_institutes",
+      "name_is": "Menningarstarfsemi",
+      "name_en": "Culture Venues",
+      "weight": 0.1
+    }
+  ],
+  "sources": [
+    {
+      "provider": {
+        "is": "Bygg\u00f0astofnun",
+        "en": "Icelandic Regional Development Institute"
+      },
+      "url": "https://thjonustukort.is/"
+    },
+    {
+      "provider": {
+        "is": "Fer\u00f0am\u00e1lastofa",
+        "en": "Icelandic Tourist Board"
+      },
+      "url": "https://www.ferdamalastofa.is/is/gogn/landupplysingar-kortagogn/adgangur-ad-gognum-og-nidurhal"
+    },
+    {
+      "provider": {
+        "is": "Heilsuvera",
+        "en": "Heilsuvera"
+      },
+      "url": "https://www.heilsuvera.is/kort/"
+    }
+  ]
+}
