@@ -60,6 +60,7 @@ const calculateGeoJsonBounds = (geoJsonData) => {
 
   let minLat = Infinity, maxLat = -Infinity;
   let minLng = Infinity, maxLng = -Infinity;
+  let hasCoordinates = false;
 
   geoJsonData.features.forEach(feature => {
     if (feature.geometry && feature.geometry.coordinates) {
@@ -74,6 +75,7 @@ const calculateGeoJsonBounds = (geoJsonData) => {
           maxLng = Math.max(maxLng, lng);
           minLat = Math.min(minLat, lat);
           maxLat = Math.max(maxLat, lat);
+          hasCoordinates = true;
         } else {
           // This is a nested array, recurse
           coordArray.forEach(flattenCoords);
@@ -83,6 +85,11 @@ const calculateGeoJsonBounds = (geoJsonData) => {
       flattenCoords(coords);
     }
   });
+
+  // If no valid coordinates were found, return default values
+  if (!hasCoordinates) {
+    return { center: [50.0, 0.0], bounds: null };
+  }
 
   const center = [
     (minLat + maxLat) / 2,

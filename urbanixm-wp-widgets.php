@@ -20,13 +20,13 @@ function urbanixm_widgets_init() {
     wp_register_script("urbanixm_widgets_js", plugins_url($path."/js/main.js", __FILE__), array("urbanixm_widgets_vendors_js"), null, true);
     
     // Register main CSS (contains Leaflet core styles)
-    wp_register_style("urbanixm_widgets_main_css", plugins_url($path."/css/main.css", __FILE__), array(), null, false);
+    wp_register_style("urbanixm_widgets_main_css", plugins_url($path."/css/main.css", __FILE__), array(), null, "all");
     
     // Register CSS chunks - the build splits CSS into chunks
     $css_files = glob(plugin_dir_path(__FILE__) . 'urbanixm-widgets/build/static/css/*.chunk.css');
     foreach ($css_files as $index => $css_file) {
         $css_filename = basename($css_file);
-        wp_register_style("urbanixm_widgets_css_" . $index, plugins_url($path."/css/".$css_filename, __FILE__), array(), null, false);
+        wp_register_style("urbanixm_widgets_css_" . $index, plugins_url($path."/css/".$css_filename, __FILE__), array(), null, "all");
     }
 }
 

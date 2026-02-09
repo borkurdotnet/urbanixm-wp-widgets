@@ -69,7 +69,9 @@ npm run start
 Run tests
 
 ```
-jest
+npm run test
+npm run test:watch
+npm run test:coverage
 ```
 
 Build the project for production deployment

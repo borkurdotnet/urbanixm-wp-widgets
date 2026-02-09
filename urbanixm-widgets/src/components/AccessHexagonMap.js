@@ -6,16 +6,31 @@ import {
   useMap,
 } from 'react-leaflet';
 import React, { useEffect, useRef } from 'react';
-import PropTypes from 'prop-types';
 import { useHexagonMapConfig } from '../hooks';
 import { ErrorBoundary } from '.';
 
+/**
+ * Escapes HTML special characters to prevent XSS attacks
+ * @param {string} text - The text to escape
+ * @returns {string} The escaped text
+ */
+function escapeHtml(text) {
+    if (text === null || text === undefined) {
+        return '';
+    }
+    const div = document.createElement('div');
+    div.textContent = String(text);
+    return div.innerHTML;
+}
 
 function AccessHexagonMap(props) {
 
     const { zoomLevel, defaultCenter, bounds } = useHexagonMapConfig(props.zoomLevel, props.hexagonData);
     const hexRef = useRef();
-    var zoomLevelFinal = props.zoom_level ? props.zoom_level : zoomLevel;
+    
+    // Coerce zoom_level to number (it may be a string from data-zoom-level attribute)
+    const parsedZoomLevel = props.zoom_level ? Number(props.zoom_level) : NaN;
+    const zoomLevelFinal = !isNaN(parsedZoomLevel) ? parsedZoomLevel : zoomLevel;
 
     const service_categories = {};
     for (const category of props.metaData['service_categories']) {
@@ -88,26 +103,27 @@ function AccessHexagonMap(props) {
                 .map(([service, available]) => {
                     const serviceName = service_categories[service] || service;
                     const icon = available ? '<span style="color: green; font-weight: bold;">✓</span>' : '<span style="color: red; font-weight: bold;">✗</span>';
-                    return `<li>${icon} ${serviceName}</li>`;
+                    return `<li>${icon} ${escapeHtml(serviceName)}</li>`;
                 })
                 .join('');
                 
-            const landuseLabel = props.language === "is" ? "Landnotkun" : "Landuse";
             const slsLabel = props.language === "is" ? "Þjónustustig" : "Service level score";
             const sLabel = props.language == "is" ? "Þjónustur" : "Services";
             const scoreLabel = props.language == "is" ? "Stig" : "Score";
-            const landuse = props.language == "is" ? landuse_is : landuse_en;
+            // We might consider displaying land-use information in the future
+            //const landuseLabel = props.language === "is" ? "Landnotkun" : "Landuse";
+            //const landuse = props.language == "is" ? landuse_is : landuse_en;
 
             layer.bindPopup(`
                 <div>
-                    <h3>${name}</h3>
-                    <p><strong>${slsLabel}:</strong> ${(service_level_score * 100).toFixed(0)}%</p>
-                    <p><strong>${sLabel}:</strong></p>
+                    <h3>${escapeHtml(name)}</h3>
+                    <p><strong>${escapeHtml(slsLabel)}:</strong> ${escapeHtml((service_level_score * 100).toFixed(0))}%</p>
+                    <p><strong>${escapeHtml(sLabel)}:</strong></p>
                     <ul style="margin: 5px 0; padding-left: 20px; list-style-type: none;">${servicesList}</ul>
                 </div>
             `);
             
-            layer.bindTooltip(`${scoreLabel}: ${(service_level_score * 100).toFixed(0)}%`, {
+            layer.bindTooltip(`${escapeHtml(scoreLabel)}: ${escapeHtml((service_level_score * 100).toFixed(0))}%`, {
                 permanent: false,
                 direction: 'top',
             });
@@ -136,7 +152,7 @@ function AccessHexagonMap(props) {
             />
             <ErrorBoundary errorMessage="Error rendering map markers">
             </ErrorBoundary>
-            <RecenterMap lat={defaultCenter[0]} lng={defaultCenter[1]} zoomLevel={zoomLevelFinal} bounds={bounds} manualZoom={props.zoom_level} />
+            <RecenterMap lat={defaultCenter[0]} lng={defaultCenter[1]} zoomLevel={zoomLevelFinal} bounds={bounds} manualZoom={!isNaN(parsedZoomLevel)} />
         </MapContainer>
     );
 } 

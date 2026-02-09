@@ -24,8 +24,8 @@ function AccessHexagonMapContainer(props) {
     );
 
     const zoomLevel = props.zoom_level ? Number(props.zoom_level) : 1;
-    const isLoading = hexagonLoading | metadataLoading;
-    const hasError = hexagonError | metadataError;
+    const isLoading = hexagonLoading || metadataLoading;
+    const hasError = hexagonError || metadataError;
 
     // Handle loading states
     if (isLoading) {
@@ -50,7 +50,7 @@ function AccessHexagonMapContainer(props) {
     }
 
     // Handle missing data
-    if (!hexagonData | !metaData) {
+    if (!hexagonData || !metaData) {
         return (
         <section className="urbanixm-container" role="main" aria-label="Map Widget">
             <div className="urbanixm-error" role="alert" aria-live="polite">
@@ -121,7 +121,7 @@ function AccessHexagonMapContainer(props) {
                 </ErrorBoundary>
             </Suspense>
 
-            <div class="urbanixm-sources">
+            <div className="urbanixm-sources">
                 <h3>{mapSourcesLabel}</h3>
                 <p>
                     {mapSources}
