@@ -3,6 +3,8 @@
     "osm_type": "way",
     "osm_id": 22539492,
     "name": "Akureyri",
+    "name_en": "Akureyri",
+    "name_is": "Akureyri",
     "display_name": "Akureyri, Akureyrarb\u00e6r, Northeastern Region, Iceland",
     "lat": 65.6826364,
     "lon": -18.0912993,
@@ -24,7 +26,7 @@
     {
       "label": "primary_care",
       "name_is": "Heilsug\u00e6slust\u00f6\u00f0var",
-      "name_en": "Primary Care",
+      "name_en": "Primary Care Centers",
       "weight": 0.2
     },
     {
@@ -48,7 +50,7 @@
     {
       "label": "culture_institutes",
       "name_is": "Menningarstarfsemi",
-      "name_en": "Culture Institutes",
+      "name_en": "Culture Venues",
       "weight": 0.1
     }
   ],

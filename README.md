@@ -66,6 +66,12 @@ Start the development server
 npm run start
 ```
 
+Run tests
+
+```
+jest
+```
+
 Build the project for production deployment
 
 ```

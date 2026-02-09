@@ -17,6 +17,15 @@ jest.mock('../MapComponents', () => {
   };
 });
 
+// Mock components that use react-leaflet
+jest.mock('../components/AccessHexagonMap', () => {
+  return {
+    __esModule: true,
+    default: () => <div data-testid="access-hexagon-map">Mocked Map</div>
+  };
+});
+
+
 describe('Accessibility Tests', () => {
   const mockCoastData = { type: 'FeatureCollection', features: [] };
   const mockQuoteData = { title: 'Test Map', summary: 'Test data' };

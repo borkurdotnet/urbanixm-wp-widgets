@@ -1,10 +1,10 @@
+import 'leaflet/dist/leaflet.css';
 import {
   MapContainer,
   GeoJSON,
   TileLayer,
   useMap,
 } from 'react-leaflet';
-import 'leaflet/dist/leaflet.css';
 import React, { useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 import { useHexagonMapConfig } from '../hooks';
@@ -15,6 +15,7 @@ function AccessHexagonMap(props) {
 
     const { zoomLevel, defaultCenter, bounds } = useHexagonMapConfig(props.zoomLevel, props.hexagonData);
     const hexRef = useRef();
+    var zoomLevelFinal = props.zoom_level ? props.zoom_level : zoomLevel;
 
     const service_categories = {};
     for (const category of props.metaData['service_categories']) {
@@ -25,8 +26,10 @@ function AccessHexagonMap(props) {
         }
     }
 
-    console.log('Hexagon data:', props.hexagonData);
-    console.log('Map center:', defaultCenter, 'Zoom:', zoomLevel);
+    const mapHeight = props.height ? props.height: "400px";
+
+    //console.log('Hexagon data:', props.hexagonData);
+    //console.log('Map center:', defaultCenter, 'Zoom:', zoomLevel);
 
     // Style function for hexagons based on service level
     const getHexagonStyle = (feature) => {
@@ -98,7 +101,6 @@ function AccessHexagonMap(props) {
             layer.bindPopup(`
                 <div>
                     <h3>${name}</h3>
-                    <p>${landuseLabel}: ${landuse}</p>
                     <p><strong>${slsLabel}:</strong> ${(service_level_score * 100).toFixed(0)}%</p>
                     <p><strong>${sLabel}:</strong></p>
                     <ul style="margin: 5px 0; padding-left: 20px; list-style-type: none;">${servicesList}</ul>
@@ -107,7 +109,7 @@ function AccessHexagonMap(props) {
             
             layer.bindTooltip(`${scoreLabel}: ${(service_level_score * 100).toFixed(0)}%`, {
                 permanent: false,
-                direction: 'center'
+                direction: 'top',
             });
         }
     };
@@ -115,11 +117,12 @@ function AccessHexagonMap(props) {
     return (
         <MapContainer
             center={defaultCenter}
-            zoom={zoomLevel}
+            zoom={zoomLevelFinal}
             ref={props.mapRef}
             tabIndex={0}
             aria-label="Interactive map showing service access levels with hexagonal grid"
             role="application"
+            style={{ height: mapHeight }}  
             >
             <TileLayer
                 attribution='&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>, &copy; <a href="https://carto.com/attributions">CARTO</a>'
@@ -133,7 +136,7 @@ function AccessHexagonMap(props) {
             />
             <ErrorBoundary errorMessage="Error rendering map markers">
             </ErrorBoundary>
-            <RecenterMap lat={defaultCenter[0]} lng={defaultCenter[1]} zoomLevel={zoomLevel} bounds={bounds} />
+            <RecenterMap lat={defaultCenter[0]} lng={defaultCenter[1]} zoomLevel={zoomLevelFinal} bounds={bounds} manualZoom={props.zoom_level} />
         </MapContainer>
     );
 } 
@@ -141,13 +144,16 @@ function AccessHexagonMap(props) {
 function RecenterMap(props) {
     const map = useMap();
     useEffect(() => {
-        if (props.bounds) {
-            // Fit bounds if available, with some padding
+        // If manual zoom is set, always use it with center point (ignore bounds)
+        if (props.manualZoom) {
+            map.setView([props.lat, props.lng], props.zoomLevel);
+        } else if (props.bounds) {
+            // Fit bounds if available and no manual zoom, with some padding
             map.fitBounds(props.bounds, { padding: [20, 20] });
         } else {
             map.setView([props.lat, props.lng], props.zoomLevel);
         }
-    }, [map, props.lat, props.lng, props.zoomLevel, props.bounds]);
+    }, [map, props.lat, props.lng, props.zoomLevel, props.bounds, props.manualZoom]);
     return null;
 }
 

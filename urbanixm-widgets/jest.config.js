@@ -28,6 +28,10 @@ module.exports = {
   transform: {
     '^.+\\.(js|jsx)$': 'babel-jest',
   },
+  // Allow babel-jest to transform ES modules from these packages
+  transformIgnorePatterns: [
+    'node_modules/(?!(react-leaflet|@react-leaflet|recharts|d3-.*|internmap|delaunator|robust-predicates)/)'
+  ],
   moduleFileExtensions: ['js', 'jsx', 'json'],
   testPathIgnorePatterns: ['<rootDir>/node_modules/', '<rootDir>/build/'],
   watchPathIgnorePatterns: ['<rootDir>/node_modules/'],

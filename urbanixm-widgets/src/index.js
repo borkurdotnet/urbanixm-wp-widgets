@@ -92,6 +92,8 @@ DataWidgets.forEach((Div) => {
   } else if (widget_type === 'access-hexagon-map') {
     const region_label = Div.getAttribute('data-region-label');
     const language = Div.getAttribute('data-language');
+    const height = Div.getAttribute('data-height');
+    const zoom_level = Div.getAttribute('data-zoom-level');
 
     widget.render(
       <React.StrictMode>
@@ -100,6 +102,8 @@ DataWidgets.forEach((Div) => {
             <AccessHexagonMapContainer
               region_label={region_label}
               language={language}
+              height={height}
+              zoom_level={zoom_level}
               is_demo={is_demo}
               url_prefix={url_prefix}
               url_suffix={url_suffix}

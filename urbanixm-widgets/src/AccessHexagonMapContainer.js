@@ -1,6 +1,7 @@
 import React, { useRef, Suspense } from 'react';
 import { useUrbanixmData } from './hooks';
 import { AccessHexagonMap, ErrorBoundary } from './components';
+import './Urbanixm.css';
 
 function AccessHexagonMapContainer(props) {
     const mapRef = useRef();
@@ -78,6 +79,10 @@ function AccessHexagonMapContainer(props) {
             );
         });
 
+        const region_name = props.language === "is" 
+        ? metaData['region']['name_is'] 
+        : metaData['region']['name_en'];
+
         return (
         <section className="urbanixm-container" role="main" aria-label="Interactive Map Widget">
             <header className="urbanixm-header">
@@ -85,7 +90,7 @@ function AccessHexagonMapContainer(props) {
                 {mapHeader}
             </h2>
             <p>
-                {metaData['region']['display_name']}
+                {region_name}
             </p>
             </header>
 
@@ -109,15 +114,19 @@ function AccessHexagonMapContainer(props) {
                             metaData={metaData}
                             zoomLevel={zoomLevel}
                             language={props.language}
+                            height={props.height}
+                            zoom_level={props.zoom_level}
                         />
                     </div>
                 </ErrorBoundary>
             </Suspense>
 
-            <p>
-                {mapSourcesLabel}
-                {mapSources}
-            </p>
+            <div class="urbanixm-sources">
+                <h3>{mapSourcesLabel}</h3>
+                <p>
+                    {mapSources}
+                </p>
+            </div>
 
             <footer className="urbanixm-powered-by">
             Powered by{' '}
