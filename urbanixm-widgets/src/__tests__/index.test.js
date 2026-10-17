@@ -222,6 +222,33 @@ describe('index.js integration', () => {
     expect(mockRender).toHaveBeenCalledTimes(1);
   });
 
+  it.each(['test-carto-api-key', null])(
+    'should pass the basemap API key %p to the hexagon map container',
+    async (apiKey) => {
+      const attributes = {
+        'data-widget-type': 'access-hexagon-map',
+        'data-region-label': 'W22539492',
+        'data-basemap-type': 'voyager',
+        'data-basemap-api-key': apiKey,
+      };
+      mockDiv.getAttribute.mockImplementation((attr) => attributes[attr] ?? null);
+
+      await import('../index');
+
+      expect(mockRender).toHaveBeenCalledTimes(1);
+      const strictMode = mockRender.mock.calls[0][0];
+      const errorBoundary = strictMode.props.children;
+      const suspense = errorBoundary.props.children;
+      const container = suspense.props.children;
+
+      expect(container.props).toEqual(expect.objectContaining({
+        region_label: 'W22539492',
+        basemap_type: 'voyager',
+        basemap_api_key: apiKey,
+      }));
+    }
+  );
+
   it('should handle null attribute values gracefully', async () => {
     mockDiv.getAttribute.mockImplementation((attr) => {
       switch (attr) {

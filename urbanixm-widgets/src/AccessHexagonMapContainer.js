@@ -116,6 +116,8 @@ function AccessHexagonMapContainer(props) {
                             language={props.language}
                             height={props.height}
                             zoom_level={props.zoom_level}
+                            basemapType={props.basemap_type}
+                            basemapApiKey={props.basemap_api_key}
                         />
                     </div>
                 </ErrorBoundary>

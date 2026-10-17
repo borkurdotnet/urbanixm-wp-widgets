@@ -34,6 +34,14 @@ More applications of the widget can be found in various stories on the Urbanixm 
 
 - [Urbanixm Stories](https://www.urbanixm.com/category/stories/)
 
+### Access Hexagon Map basemap
+
+For `data-widget-type="access-hexagon-map"`, set `data-basemap-api-key` to your
+CARTO API key and optionally set `data-basemap-type` (defaults to `voyager`).
+For the WordPress shortcode, use `basemap-api-key` and `basemap-type` without
+the `data-` prefix. The key is sent to CARTO in tile requests and is visible
+in the browser; use a key intended for client-side maps.
+
 ## Urbanixm Charts
 
 Urbanixm Carts is a widget for displaying various data charts to support Urbanixm Stories.

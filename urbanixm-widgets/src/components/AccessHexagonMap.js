@@ -130,6 +130,9 @@ function AccessHexagonMap(props) {
         }
     };
 
+    const basemapType = props.basemapType != null ? props.basemapType : "voyager";
+    const basemapUrl = "https://basemaps.cartocdn.com/rastertiles/"+basemapType+"/{z}/{x}/{y}.png?key="+props.basemapApiKey;
+
     return (
         <MapContainer
             center={defaultCenter}
@@ -142,7 +145,7 @@ function AccessHexagonMap(props) {
             >
             <TileLayer
                 attribution='&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>, &copy; <a href="https://carto.com/attributions">CARTO</a>'
-                url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png"
+                url={basemapUrl}
             />
             <GeoJSON 
                 ref={hexRef} 

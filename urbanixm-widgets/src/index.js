@@ -94,6 +94,8 @@ DataWidgets.forEach((Div) => {
     const language = Div.getAttribute('data-language');
     const height = Div.getAttribute('data-height');
     const zoom_level = Div.getAttribute('data-zoom-level');
+    const basemap_type = Div.getAttribute('data-basemap-type');
+    const basemap_api_key = Div.getAttribute('data-basemap-api-key');
 
     widget.render(
       <React.StrictMode>
@@ -107,6 +109,8 @@ DataWidgets.forEach((Div) => {
               is_demo={is_demo}
               url_prefix={url_prefix}
               url_suffix={url_suffix}
+              basemap_type={basemap_type}
+              basemap_api_key={basemap_api_key}
             />
           </Suspense>
         </WidgetErrorBoundary>
